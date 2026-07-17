@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FEFAE0; color: #3F3226; font-family: 'Montserrat', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #A8783F; text-decoration: none; }
+  a:hover { color: #8A9A5C; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes spinslow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pop { 0% { transform: scale(.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+</style>
+</helmet>
+
+<div ref="{{ scopeRef }}" style="overflow-x: hidden; width: 100%;">
+
+  <!-- ===== HERO ===== -->
+  <section style="position: relative; padding: clamp(56px, 8vw, 84px) 20px clamp(60px, 9vw, 96px); text-align: center; background: radial-gradient(1200px 600px at 20% -10%, rgba(212,163,115,.28) 0%, rgba(212,163,115,0) 60%), radial-gradient(1000px 700px at 100% 0%, rgba(138,154,92,.24) 0%, rgba(138,154,92,0) 55%), #FEFAE0; overflow: hidden;">
+    <div style="position: absolute; top: 40px; left: -60px; width: 220px; height: 220px; border-radius: 50%; background: #D4A373; opacity: .28; filter: blur(8px); animation: floaty 7s ease-in-out infinite"></div>
+    <div style="position: absolute; top: 220px; right: -50px; width: 180px; height: 180px; border-radius: 50%; background: #CCD5AE; opacity: .35; filter: blur(8px); animation: floaty 9s ease-in-out infinite"></div>
+    <div data-reveal="" style="position: relative; max-width: 900px; margin: 0 auto;">
+      <h1 style="font-family: 'Montserrat'; font-weight: 800; font-size: clamp(34px, 7vw, 60px); line-height: 1.05; margin: 0 0 22px; letter-spacing: -1px; text-wrap: balance; position: relative; top: 30px">Your mind is always racing, <span style="color: #8A9A5C">right?</span></h1>
+      <p style="font-size: 22px; line-height: 1.5; max-width: 640px; margin: 0 auto 16px; color: #5C4A37; text-wrap: pretty; position: relative; top: 30px">Take a breather, grab your colored pencils, and step into what actually brings you peace.</p>
+      <p style="font-size: 18px; line-height: 1.6; max-width: 620px; margin: 0 auto 40px; color: #7D6B52; text-wrap: pretty; position: relative; top: 40px">A little pocket of peace in your day. Over 200 crisp, high-quality mandalas you can print at home to clear your head and tune out the world for a few minutes, at your own pace.</p>
+      <button onClick="{{ scrollToCarousel }}" style="font-family: 'Montserrat'; font-weight: 700; font-size: 20px; color: #FEFAE0; border: none; padding: 20px 44px; border-radius: 999px; cursor: pointer; box-shadow: 0px 14px 18px 0px #4C563173; transition: transform .15s ease, box-shadow .15s ease; position: relative; top: 35px; background-color: #8A9A5C" style-hover="transform: translateY(-3px); box-shadow: 0 20px 44px rgba(212,163,115,.6);">what will I receive?</button>
+    </div>
+  </section>
+
+  <!-- ===== EMPATHY ===== -->
+  <section style="padding: clamp(60px, 9vw, 96px) 20px; background: #FEFAE0;">
+    <div data-reveal="" style="max-width: 760px; margin: 0 auto; text-align: center;">
+      <div style="font-family: 'Montserrat'; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #8A9A5C; margin-bottom: 18px; position: relative; top: -15px">The daily grind</div>
+      <p style="font-size: 24px; line-height: 1.6; margin: 0 0 28px; color: #3F3226; text-wrap: pretty;">We know how draining the daily grind can be. Work, chores, endless notifications, bills stacking up… It feels like there are never enough hours in the day.</p>
+      <p style="font-size: 20px; line-height: 1.6; margin: 0; color: #7D6B52; text-wrap: pretty; position: relative; top: 10px">And the worst part is when your head hits the pillow and your brain just <em style="color: #8A9A5C; font-style: normal; font-weight: 700;">refuses to shut down.</em></p>
+    </div>
+  </section>
+
+  <!-- ===== SAFE HAVEN ===== -->
+  <section style="padding: clamp(60px, 9vw, 96px) 20px; background: linear-gradient(180deg, #E9EDC9 0%, #FEFAE0 100%);">
+    <div style="max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 5vw, 56px); align-items: center;">
+      <div data-reveal="">
+        <h2 style="font-family: 'Montserrat'; font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; margin: 0 0 24px; letter-spacing: -.5px; text-align: center; position: relative; top: -15px">What if you had a safe haven?</h2>
+        <p style="font-size: 19px; line-height: 1.65; margin: 0 0 20px; color: #7D6B52; text-wrap: pretty; text-align: center">Coloring is definitely not just for kids anymore. It's a simple and incredibly soothing way to stay grounded, slow down your heart rate, and leave your anxiety right there on the page.</p>
+        <p style="font-family: 'Montserrat'; font-weight: 600; font-size: 20px; margin: 0; color: #8A9A5C; text-align: center; position: relative; top: 25px">No pressure. No notifications buzzing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAROUSEL ===== -->
+  <section ref="{{ carouselRef }}" style="padding: clamp(56px, 9vw, 88px) 20px clamp(60px, 9vw, 96px); background: #FEFAE0; text-align: center;">
+    <h2 style="font-family: 'Montserrat'; font-weight: 700; font-size: clamp(28px, 5vw, 40px); margin: 0 0 12px; letter-spacing: -.5px; position: relative; top: -15px">A sneak peek of what's inside</h2>
+    <p style="font-size: 19px; color: #7D6B52; max-width: 560px; margin: 0 auto 48px;">Just a taste of what you're getting when you grab our bundles, and so much more!</p>
+
+    <div data-reveal="" style="max-width: 600px; margin: 0 auto;">
+      <div style="position: relative; border-radius: 28px; overflow: hidden; background: #FAEDCD; box-shadow: 0 24px 60px rgba(63,50,38,.25); aspect-ratio: 1;">
+        <div style="{{ trackStyle }}">
+          <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="10">
+            <div style="flex: 0 0 100%; width: 100%; height: 100%; background: #E9EDC9;">
+              <image-slot id="{{ slide.id }}" shape="rect" fit="cover" src="{{ slide.src }}" placeholder="{{ slide.label }}"></image-slot>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{ prev }}" aria-label="Previous" style="position: absolute; top: 50%; left: 16px; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: none; background: rgba(63,50,38,.65); color: #FEFAE0; font-size: 24px; cursor: pointer; box-shadow: 0 8px 20px rgba(63,50,38,.3); display: grid; place-items: center; backdrop-filter: blur(4px);" style-hover="background: rgba(63,50,38,.85);">‹</button>
+        <button onClick="{{ next }}" aria-label="Next" style="position: absolute; top: 50%; right: 16px; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: none; background: rgba(63,50,38,.65); color: #FEFAE0; font-size: 24px; cursor: pointer; box-shadow: 0 8px 20px rgba(63,50,38,.3); display: grid; place-items: center; backdrop-filter: blur(4px);" style-hover="background: rgba(63,50,38,.85);">›</button>
+        <div style="position: absolute; top: 16px; right: 20px; padding: 6px 14px; border-radius: 999px; background: rgba(63,50,38,.7); color: #FEFAE0; font-family: 'Montserrat'; font-weight: 600; font-size: 14px;">{{ counter }}</div>
+      </div>
+      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 24px;">
+        <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="10">
+          <button onClick="{{ slide.go }}" aria-label="Go to slide" style="{{ slide.dotStyle }}"></button>
+        </sc-for>
+      </div>
+    </div>
+
+    <button onClick="{{ scrollToPricing }}" style="font-family: 'Montserrat'; font-weight: 700; font-size: 19px; color: #FEFAE0; border: none; padding: 18px 40px; border-radius: 999px; cursor: pointer; margin-top: 48px; box-shadow: 0px 14px 30px 0px #4C56318C; transition: transform .15s ease; position: relative; top: 10px; background-color: #8A9A5C" style-hover="transform: translateY(-3px);">Let me start coloring</button>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section ref="{{ pricingRef }}" style="padding: clamp(60px, 9vw, 96px) 20px; background: linear-gradient(180deg, #E9EDC9 0%, #FEFAE0 100%);">
+    <div data-reveal="" style="text-align: center; margin-bottom: 56px;">
+      <h2 style="font-family: 'Montserrat'; font-weight: 700; font-size: clamp(30px, 5vw, 42px); margin: 0 0 10px; letter-spacing: -.5px;">Choose your relaxation bundle</h2>
+      <p style="font-size: 19px; color: #7D6B52; margin: 0;">What's included?</p>
+    </div>
+    <div style="max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: start;">
+
+      <!-- Basic -->
+      <div data-reveal="" style="border: 1px solid rgba(63,50,38,.15); border-radius: 28px; padding: 40px 34px; background: #FAEDCD; box-shadow: 0px 4px 25px 0px #40322459">
+        <div style="font-family: 'Montserrat'; font-weight: 600; font-size: 22px; color: #7D6B52;">Basic Bundle</div>
+        <div style="font-family: 'Montserrat'; font-weight: 800; font-size: 52px; margin: 8px 0 28px; color: #3F3226;">$7.90</div>
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: #5C4A37;">
+          <div style="display: flex; align-items: center; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #8A9A5C; color: #fff; display: grid; place-items: center; font-size: 14px;">✓</span> Over 200 beautiful mandalas to color</div>
+          <div style="display: flex; align-items: center; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #8A9A5C; color: #fff; display: grid; place-items: center; font-size: 14px;">✓</span> Lifetime access (it's yours to keep)</div>
+          <div style="display: flex; align-items: center; gap: 12px; color: #A89478;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: rgb(233, 237, 201); color: rgb(168, 148, 120); display: grid; place-items: center; font-size: 14px;">✕</span> Bonus 70+ practice tracing mandalas</div>
+          <div style="display: flex; align-items: center; gap: 12px; color: #A89478;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #E9EDC9; color: #A89478; display: grid; place-items: center; font-size: 14px;">✕</span> Bonus Practical Color Theory Workbook</div>
+        </div>
+        <button onClick="{{ goToBasicCheckout }}" style="width: 100%; font-family: 'Montserrat'; font-weight: 600; font-size: 18px; color: #7D6B52; border: 2px solid #7D6B52; padding: 16px; border-radius: 999px; cursor: pointer; margin-top: 32px; transition: all .15s ease; background-color: #D4A3734E" style-hover="border-color: #3F3226; color: #3F3226;">I'll start with the basics</button>
+      </div>
+
+      <!-- Ultimate -->
+      <div data-reveal="" data-reveal-delay="120" style="position: relative; border: 2px solid #8A9A5C; border-radius: 28px; padding: 40px 34px; background: linear-gradient(180deg, rgba(138,154,92,.18) 0%, #FAEDCD 60%); box-shadow: 0px 24px 25px 0px #31372140">
+        <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-family: 'Montserrat'; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: #3F3226; background: #D4A373; padding: 6px 18px; border-radius: 999px; white-space: nowrap; box-shadow: 0px 4px 15px 0px #8C694799">Best value</div>
+        <div style="font-family: 'Montserrat'; font-weight: 600; font-size: 22px; color: #8A9A5C;">The Ultimate Bundle</div>
+        <div style="font-family: 'Montserrat'; font-weight: 800; font-size: 52px; margin: 8px 0 28px; color: #3F3226;">$14.90</div>
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: #3F3226;">
+          <div style="display: flex; align-items: center; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #8A9A5C; color: #fff; display: grid; place-items: center; font-size: 14px;">✓</span> Over 200 beautiful mandalas to color</div>
+          <div style="display: flex; align-items: center; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #8A9A5C; color: #fff; display: grid; place-items: center; font-size: 14px;">✓</span> Lifetime access (it's yours to keep)</div>
+          <div style="display: flex; align-items: center; gap: 12px;"><span data-om-id="73728e96:76" style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #8A9A5C; color: #fff; display: grid; place-items: center; font-size: 14px;">✓</span> Bonus: 70+ practice tracing mandalas</div>
+          <div style="display: flex; align-items: center; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #8A9A5C; color: #fff; display: grid; place-items: center; font-size: 14px;">✓</span> Bonus: Practical Color Theory Workbook</div>
+        </div>
+        <button onClick="{{ goToUltimateCheckout }}" style="width: 100%; font-family: 'Montserrat'; font-weight: 700; font-size: 18px; color: #FEFAE0; border: none; padding: 16px; border-radius: 999px; cursor: pointer; margin-top: 32px; box-shadow: 0px 12px 30px 0px #40322459; transition: transform .15s ease; background-color: #8A9A5C" style-hover="transform: translateY(-2px);">I want the ultimate experience</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section style="padding: clamp(60px, 9vw, 96px) 20px; background: #FEFAE0;">
+    <h2 style="font-family: 'Montserrat'; font-weight: 700; font-size: clamp(28px, 5vw, 40px); text-align: center; margin: 0 0 clamp(32px, 5vw, 52px); letter-spacing: -.5px;">What people are saying</h2>
+    <div style="max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+        <div data-reveal="" style="background: #FAEDCD; border: 1px solid rgba(63,50,38,.1); border-radius: 24px; padding: 32px 28px; box-shadow: 0px 12px 20px 0px #3F322633; display: flex; flex-direction: column; gap: 18px">
+          <div style="color: #BC6C25; font-size: 18px; letter-spacing: 2px">★★★★★</div>
+          <p style="font-size: 17px; line-height: 1.6; margin: 0; color: #5C4A37; flex: 1; text-wrap: pretty;">{{ r.quote }}</p>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 54px; height: 54px; border-radius: 50%; overflow: hidden; flex: 0 0 54px; box-shadow: 0 4px 14px rgba(63,50,38,.3); border: 2px solid rgba(138,154,92,.5);">
+              <image-slot id="{{ r.slotId }}" shape="circle" fit="cover" src="{{ r.avatar }}" placeholder=""></image-slot>
+            </div>
+            <div style="font-family: 'Montserrat'; font-weight: 600; color: #3F3226;">{{ r.name }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== GUARANTEE ===== -->
+  <section style="padding: clamp(60px, 9vw, 96px) 20px; background: linear-gradient(180deg, #E9EDC9 0%, #FEFAE0 100%);">
+    <div data-reveal="" style="max-width: 760px; margin: 0 auto; text-align: center; background: linear-gradient(180deg, rgba(138,154,92,.15) 0%, #FAEDCD 100%); border: 1px solid rgba(138,154,92,.35); border-radius: 32px; padding: 56px 40px;">
+      <h2 style="font-family: 'Montserrat'; font-weight: 700; font-size: clamp(26px, 4.5vw, 34px); margin: 0 0 18px; letter-spacing: -.5px; text-wrap: balance;">Download, print, and feel the difference, completely risk free</h2>
+      <p style="font-size: 18px; line-height: 1.65; color: #7D6B52; margin: 0 0 36px; text-wrap: pretty;">The whole point here is to help you unwind, not give you another headache. That's why you get 7 full days to try it out. Try coloring, and if it just isn't your thing, no hard feelings. Just shoot us a quick email and you'll get 100% of your money back. :)</p>
+      <button onClick="{{ scrollToPricing }}" style="font-family: 'Montserrat'; font-weight: 700; font-size: 19px; color: #FEFAE0; background: #8A9A5C; border: none; padding: 18px 44px; border-radius: 999px; cursor: pointer; box-shadow: 0px 14px 30px 0px #8A9A5C8C; transition: transform .15s ease" style-hover="transform: translateY(-3px);">I'm ready to unwind</button>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding: clamp(56px, 9vw, 88px) 20px clamp(64px, 9vw, 100px); background: #FEFAE0;">
+    <h2 style="font-family: 'Montserrat'; font-weight: 700; font-size: clamp(28px, 5vw, 40px); text-align: center; margin: 0 0 clamp(32px, 5vw, 48px); letter-spacing: -.5px;">Frequently Asked Questions</h2>
+    <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+        <div data-reveal="" style="background: #FAEDCD; border: 1px solid rgba(63,50,38,.1); border-radius: 20px; box-shadow: 0 8px 24px rgba(63,50,38,.1); overflow: hidden;">
+          <button onClick="{{ f.toggle }}" style="width: 100%; text-align: left; background: transparent; border: none; padding: 26px 28px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Montserrat'; font-weight: 600; font-size: 20px; color: #3F3226;">
+            {{ f.q }}
+            <span style="{{ f.iconStyle }}">+</span>
+          </button>
+          <div style="{{ f.bodyStyle }}">
+            <div style="overflow: hidden; min-height: 0;">
+              <p style="margin: 0; padding: 0 28px 28px; font-size: 17px; line-height: 1.65; color: #7D6B52; text-wrap: pretty">{{ f.a }}</p>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="padding: 48px 24px; background: #3F3226; color: #E9EDC9; text-align: center;">
+    <div style="font-family: 'Montserrat'; font-weight: 700; font-size: 22px; color: #FEFAE0; margin-bottom: 10px;">A little pocket of peace</div>
+    <p style="font-size: 15px; margin: 0; opacity: .8;">Over 200 printable mandalas to help you slow down. © 2026. All rights reserved.</p>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { index: 0, faqOpen: 0 };
+
+  componentDidMount() {
+    this.pricingEl = null;
+    requestAnimationFrame(() => this.setupReveal());
+  }
+
+  setupReveal() {
+    const scope = this.scopeEl || document;
+    const els = Array.from(scope.querySelectorAll('[data-reveal]'));
+    if (!els.length) return;
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(38px)';
+      el.style.transition = 'opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)';
+      el.style.transitionDelay = (el.getAttribute('data-reveal-delay') || '0') + 'ms';
+      el.style.willChange = 'opacity, transform';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+  }
+
+  go(i) {
+    const n = 25;
+    this.setState({ index: ((i % n) + n) % n });
+  }
+
+  renderVals() {
+    // fixed shuffled order of mandala numbers 1-25
+    const order = [7,19,2,23,11,1,16,9,25,4,14,20,6,3,22,10,17,5,24,13,8,21,15,18,12];
+    const total = order.length;
+    const idx = this.state.index;
+
+    const slides = order.map((n, i) => ({
+      id: 'peek-' + n,
+      label: 'Mandala ' + n,
+      src: 'assets/m' + String(n).padStart(2, '0') + '.jpg',
+      go: () => this.go(i),
+      dotStyle: `width:${i === idx ? 30 : 11}px;height:11px;border-radius:999px;border:none;cursor:pointer;padding:0;transition:all .3s ease;background:${i === idx ? '#8A9A5C' : '#D9CBB0'};`,
+    }));
+
+    const reviews = [
+      { name: 'Sarah, 28', slotId: 'av-1', avatar: 'assets/av1.jpg',
+        quote: '"I used to doom scroll for hours before bed. Now I print a page, put on some music, and color. It\u2019s crazy how fast I fall asleep now."' },
+      { name: 'Emily, 34', slotId: 'av-2', avatar: 'assets/av2.jpg',
+        quote: '"I thought coloring was silly, but my stress levels were through the roof. This is the first time in months I\u2019ve been able to quiet my mind. Absolutely worth it."' },
+      { name: 'Jessica, 41', slotId: 'av-3', avatar: 'assets/av3.jpg',
+        quote: '"These designs are gorgeous. I take 15 minutes on my lunch break to color and it completely resets my mood for the rest of the day."' },
+      { name: 'Amara, 30', slotId: 'av-4', avatar: 'assets/av4.jpg',
+        quote: '"The city never stops and neither did my brain. Coloring at the end of the day is the one ritual that finally slows everything down. I look forward to it now."' },
+      { name: 'Yuki, 32', slotId: 'av-5', avatar: 'assets/av5.jpg',
+        quote: '"I keep a mandala on my desk now. A quick 10 minutes between meetings and I feel completely reset. Such a simple habit that made a huge difference."' },
+      { name: 'Camille, 27', slotId: 'av-6', avatar: 'assets/av6.jpg',
+        quote: '"I travel a lot for work and my mind never really rests. These pages go straight into my bag now, they\u2019re the easiest way I\u2019ve found to unplug."' },
+    ];
+
+    const faqData = [
+      { q: 'How do I get it?', a: 'As soon as your payment goes through, the files are sent straight to your inbox. Super fast, zero hassle.' },
+      { q: 'How many times can I print?', a: 'As many as you want! The files are yours forever. Print them for yourself, your kids, or even for family game night.' },
+      { q: 'Do I need to be artistic?', a: 'Not at all! There are no rules, and there is no right or wrong way to do it. The goal isn\u2019t to create a museum masterpiece, it\u2019s to give your brain a break. Color outside the lines, mix weird color combos, or stick to the calm classics. However it feels good to you is exactly right.' },
+    ];
+    const faqs = faqData.map((f, i) => {
+      const open = this.state.faqOpen === i;
+      return {
+        q: f.q, a: f.a,
+        toggle: () => this.setState({ faqOpen: open ? -1 : i }),
+        iconStyle: `font-family:'Montserrat';font-size:28px;font-weight:400;color:#8A9A5C;transition:transform .25s ease;transform:rotate(${open ? 45 : 0}deg);flex:0 0 auto;`,
+        bodyStyle: `display:grid;grid-template-rows:${open ? '1fr' : '0fr'};transition:grid-template-rows .3s ease;`,
+      };
+    });
+
+    return {
+      slides,
+      reviews,
+      faqs,
+      counter: (idx + 1) + ' / ' + total,
+      trackStyle: `display:flex;height:100%;transition:transform .45s cubic-bezier(.6,.05,.2,1);transform:translateX(-${idx * 100}%);`,
+      next: () => this.go(idx + 1),
+      prev: () => this.go(idx - 1),
+      pricingRef: (el) => { this.pricingEl = el; },
+      carouselRef: (el) => { this.carouselEl = el; },
+      scopeRef: (el) => { this.scopeEl = el; },
+      scrollToPricing: () => {
+        if (this.pricingEl) {
+          const top = this.pricingEl.getBoundingClientRect().top + window.scrollY - 20;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      },
+      scrollToCarousel: () => {
+        if (this.carouselEl) {
+          const top = this.carouselEl.getBoundingClientRect().top + window.scrollY - 20;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      },
+      goToBasicCheckout: () => {
+        window.location.href = 'https://pay.hotmart.com/U106774829I?off=k8kkf2rn&checkoutMode=10';
+      },
+      goToUltimateCheckout: () => {
+        window.location.href = 'https://pay.hotmart.com/O106781458H?off=jacdomj0&checkoutMode=10';
+      },
+    };
+  }
+}
+
+</script>
+</body>
+</html>
